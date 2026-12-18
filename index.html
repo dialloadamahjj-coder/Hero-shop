@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b18">
+<title>HÉRO SHOP — Boutique Gaming & Football</title>
+<style>
+:root{--bg:#080a16;--panel:#12162a;--line:#292e50;--purple:#7c3cff;--cyan:#20d9ff;--gold:#ffd34e;--text:#f6f7ff;--muted:#a9b0d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b1740 0,#080a16 50%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #252849;position:sticky;top:0;background:#080a16ee;backdrop-filter:blur(12px);z-index:4}
+.brand{font-size:clamp(22px,4vw,34px);font-weight:950;font-style:italic;letter-spacing:-1px}.brand span{color:var(--gold)}.tag{color:var(--muted);font-size:12px}
+button,.btn{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(120deg,var(--purple),#4d22d9);color:white;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+main{max-width:1100px;margin:auto;padding:22px 4% 90px}.hero{border:1px solid #3c3172;border-radius:24px;padding:clamp(24px,5vw,48px);background:linear-gradient(120deg,#21134cdd,#10172cdd),radial-gradient(circle at 85% 20%,#632bff,transparent 45%);overflow:hidden}
+.hero h1{font-size:clamp(30px,6vw,56px);line-height:1.02;margin:8px 0}.hero h1 span{color:var(--gold)}.hero p{color:#c7c9e8;max-width:600px}.pill{display:inline-block;background:#ffffff12;border:1px solid #ffffff22;border-radius:99px;padding:6px 10px;font-size:12px}
+.search{margin:20px 0;display:flex;gap:10px}.search input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;color:white}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.categories button{background:#171a30;border:1px solid var(--line);padding:9px 13px}.categories button.active{background:var(--purple)}
+h2{margin:28px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:linear-gradient(160deg,#171b32,#101324);border:1px solid var(--line);border-radius:18px;padding:17px;display:flex;flex-direction:column;min-height:220px}.emoji{font-size:42px}.card h3{margin:8px 0}.card p{font-size:13px;color:var(--muted);margin:0 0 14px}.price{color:var(--gold);font-size:19px;font-weight:900;margin-top:auto;padding:8px 0}.card button{width:100%}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin:24px 0;padding:14px;border:1px dashed var(--line);border-radius:12px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#0c0e1df2;border-top:1px solid var(--line);padding:10px 4%;display:flex;justify-content:center;gap:12px;align-items:center;z-index:5}footer span{font-size:12px;color:var(--muted)}
+@media(max-width:520px){header{padding:14px 4%}.tag{display:none}.search{flex-direction:column}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}.hero{padding:24px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">👑 HÉRO <span>SHOP</span></div><div class="tag">Jouez • Achetez • Collectionnez</div></div><a class="btn" href="https://wa.me/22375976077" target="_blank" rel="noopener">WhatsApp ↗</a></header>
+<main>
+<section class="hero"><span class="pill">🎮 BOUTIQUE GAMING & FOOTBALL</span><h1>Tous les univers.<br><span>Un seul shop.</span></h1><p>Jeux vidéo, consoles, accessoires, football gaming et collections. Choisis un article puis envoie ta demande directement sur WhatsApp.</p><a class="btn" href="#catalogue">Découvrir la boutique ↓</a></section>
+<div class="search"><input id="search" placeholder="🔎 Rechercher un produit ou une collection…" aria-label="Rechercher"><a class="btn" href="https://wa.me/22375976077?text=Bonjour%20H%C3%89RO%20SHOP%2C%20je%20souhaite%20des%20informations." target="_blank" rel="noopener">Contacter</a></div>
+<div class="categories" id="categories"></div>
+<h2 id="catalogue">✨ Catalogue</h2><div class="grid" id="products"></div>
+<div class="notice">ℹ️ Les tarifs Free Fire et eFootball intégrés proviennent des images de prix fournies. Confirme la disponibilité et les modalités de livraison avant la commande. Les comptes, contenus numériques et monnaies virtuelles sont proposés uniquement si leur vente/transfert est autorisé par les règles officielles des jeux et plateformes. Vérifie les modalités de livraison et de paiement avec le vendeur.</div>
+</main>
+<footer><span>© HÉRO SHOP • FCFA • Mali</span><a class="btn" href="https://wa.me/22375976077" target="_blank" rel="noopener">💬 Commander sur WhatsApp</a></footer>
+<script>
+const data=[
+["110 diamants Free Fire","💎","Free Fire","Pack de 110 diamants","800 FCFA"],
+["231 diamants Free Fire","💎","Free Fire","Pack de 231 diamants","1 600 FCFA"],
+["341 diamants Free Fire","💎","Free Fire","Pack de 341 diamants","2 350 FCFA"],
+["462 diamants Free Fire","💎","Free Fire","Pack de 462 diamants","3 100 FCFA"],
+["582 diamants Free Fire","💎","Free Fire","Pack de 582 diamants","4 000 FCFA"],
+["693 diamants Free Fire","💎","Free Fire","Pack de 693 diamants","4 500 FCFA"],
+["814 diamants Free Fire","💎","Free Fire","Pack de 814 diamants","5 300 FCFA"],
+["1 045 diamants Free Fire","💎","Free Fire","Pack de 1 045 diamants","6 700 FCFA"],
+["1 188 diamants Free Fire","💎","Free Fire","Pack de 1 188 diamants","7 500 FCFA"],
+["1 771 diamants Free Fire","💎","Free Fire","Pack de 1 771 diamants","11 150 FCFA"],
+["2 420 diamants Free Fire","💎","Free Fire","Pack de 2 420 diamants","15 150 FCFA"],
+["Compte Free Fire","🔥","Free Fire","Articles de collection et offres autorisées","Prix à confirmer"],
+["PUBG Mobile","🎯","PUBG Mobile","Collection / contenu de jeu autorisé","Prix à confirmer"],
+["100 pièces eFootball","⚽","Football Gaming","Pack 100 pièces (prix final indiqué sur le tarif)","956 FCFA"],
+["315 pièces eFootball","⚽","Football Gaming","Pack 315 pièces","2 268 FCFA"],
+["525 pièces eFootball","⚽","Football Gaming","Pack 525 pièces","3 580 FCFA"],
+["1 050 pièces eFootball","⚽","Football Gaming","Pack 1 050 pièces","6 894 FCFA"],
+["2 100 pièces eFootball","⚽","Football Gaming","Pack 2 100 pièces","12 242 FCFA"],
+["3 150 pièces eFootball","⚽","Football Gaming","Pack 3 150 pièces","17 589 FCFA"],
+["5 250 pièces eFootball","⚽","Football Gaming","Pack 5 250 pièces","28 185 FCFA"],
+["10 500 pièces eFootball","⚽","Football Gaming","Pack 10 500 pièces","53 277 FCFA"],
+["15 750 pièces eFootball","⚽","Football Gaming","Pack 15 750 pièces","76 428 FCFA"],
+["30 000 pièces eFootball","⚽","Football Gaming","Pack 30 000 pièces","145 404 FCFA"],
+["FC Mobile","🏆","Football Gaming","Points et articles de football gaming","Prix à confirmer"],
+["Console PlayStation","🎮","Consoles","PS5, PS4 et packs selon disponibilité","Prix à confirmer"],
+["Console Xbox","🕹️","Consoles","Consoles et packs selon disponibilité","Prix à confirmer"],
+["Nintendo","🍄","Consoles","Consoles et jeux Nintendo","Prix à confirmer"],
+["Jeux PC","💻","Collections jeux vidéo","Collections de jeux PC","Prix à confirmer"],
+["Jeux Android","📱","Collections jeux vidéo","Collections de jeux mobiles","Prix à confirmer"],
+["GTA","🚘","Collections jeux vidéo","Collection GTA et produits associés","Prix à confirmer"],
+["Call of Duty","💥","Collections jeux vidéo","Collection Call of Duty","Prix à confirmer"],
+["FIFA / EA Sports FC","🥅","Collections jeux vidéo","Jeux de football et collections","Prix à confirmer"],
+["Manettes","🕹️","Accessoires","Manettes compatibles selon console","Prix à confirmer"],
+["Casques gaming","🎧","Accessoires","Casques, écouteurs et accessoires","Prix à confirmer"],
+["T-shirts HÉRO SHOP","👕","Vêtements","T-shirts gaming et football — tailles à préciser","Prix à confirmer"],
+["Vidéos promotionnelles","🎬","Vidéos","Clips et contenus promotionnels HÉRO SHOP","Sur demande"]
+];
+const cats=["Tout","Free Fire","PUBG Mobile","Football Gaming","Consoles","Collections jeux vidéo","Accessoires","Vêtements","Vidéos"];
+let chosen="Tout";
+const catEl=document.getElementById("categories"), productsEl=document.getElementById("products");
+cats.forEach(c=>{let b=document.createElement("button");b.textContent=c;b.className=c===chosen?"active":"";b.onclick=()=>{chosen=c;[...catEl.children].forEach(x=>x.classList.toggle("active",x.textContent===c));render()};catEl.appendChild(b)});
+function render(){let q=document.getElementById("search").value.toLowerCase();productsEl.innerHTML="";data.filter(x=>(chosen==="Tout"||x[2]===chosen)&&x.join(" ").toLowerCase().includes(q)).forEach(x=>{let card=document.createElement("article");card.className="card";card.innerHTML=`<div class="emoji">${x[1]}</div><h3>${x[0]}</h3><p>${x[3]}</p><div class="price">${x[4]}</div><button>Commander via WhatsApp</button>`;card.querySelector("button").onclick=()=>{let msg=`Bonjour HÉRO SHOP ! Je souhaite commander / demander des informations sur : ${x[0]}. Merci de me préciser le prix, la disponibilité et les modalités.`;window.open("https://wa.me/22375976077?text="+encodeURIComponent(msg),"_blank","noopener")};productsEl.appendChild(card)})}
+document.getElementById("search").addEventListener("input",render);render();
+</script>
+</body></html>
